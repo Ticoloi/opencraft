@@ -8,6 +8,7 @@
 #include "mouse.h"
 #include "screen.h"
 
+
 int main()
 {
     // Setup the screen and the mouse
@@ -19,6 +20,7 @@ int main()
     
     // Create the window and hide the mouse
     InitWindow(800, 600, "OpenCraft 0.0");
+
     HideCursor();
 
     // Create the camera
@@ -34,6 +36,10 @@ int main()
     // Set the position of the mouse
     SetMousePosition((int)screen.center.x, (int)screen.center.y);
     mouse.texture = LoadTexture("assets/cursor.png");
+
+    // load textures
+    Textures loaded_textures;
+    load_textures(&loaded_textures);
 
     // Main loop
     while (!WindowShouldClose())
@@ -78,7 +84,7 @@ int main()
 
                 // Draw the world
                 player.position = camera.camera.position;
-                world_DrawWorld(player);
+                world_DrawWorld(player, &loaded_textures);
 
             EndMode3D();
 
@@ -87,12 +93,14 @@ int main()
                 screen.center.y - (mouse.texture.height / 2.0f) / 2.0f
             };
 
+            //DrawTextureEx(loaded_textures.stone, drawPos, 0.0f, 8.0f, WHITE);
             DrawTextureEx(mouse.texture, drawPos, 0.0f, 2.0f, WHITE);
 
         EndDrawing();
     }
 
     // Free memory
+    unload_textures(&loaded_textures);
     UnloadTexture(mouse.texture);
     CloseWindow();
 

@@ -1,0 +1,2 @@
+extern unsigned char assets_blocks_sandstone_bottom_png[];
+extern unsigned int assets_blocks_sandstone_bottom_png_len;

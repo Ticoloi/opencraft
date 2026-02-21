@@ -9,6 +9,7 @@
 
 #include <raylib.h>
 
+#include "texture_manager.h"
 #include "player.h"
 
 /*
@@ -18,6 +19,6 @@
 
     DEFINITION: src/world.c
 */
-void world_DrawWorld(Player player);
+void world_DrawWorld(Player player, Textures *t);
 
 #endif  /* WORLD_H */

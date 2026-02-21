@@ -1,6 +1,7 @@
 #include "world.h"
 
-void world_DrawWorld(Player player)
+
+void world_DrawWorld(Player player, Textures *t)
 {    
     int player_x = (int) player.position.x;
     int player_z = (int) player.position.z;
@@ -9,7 +10,14 @@ void world_DrawWorld(Player player)
         for (int z = player_z - player.fov; z <= player_z + player.fov; z++)
         {
             Vector3 position = {x, 0, z};
-            DrawCube(position, 1, 1, 1, GREEN);
+            //DrawCube(position, 1, 1, 1, GREEN);
+            
+            DrawCubeTexture(t->stone, 
+                position,
+                1, 1, 1,
+                WHITE
+            );
+            
             DrawCubeWires(position, 1, 1, 1, DARKGREEN);
         }
 }
